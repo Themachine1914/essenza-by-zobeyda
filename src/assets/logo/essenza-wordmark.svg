@@ -1,0 +1,9 @@
+<svg width="360" height="90" viewBox="0 0 360 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Essenza by Zobeyda">
+  <text x="0" y="42" font-family="Fraunces, 'Iowan Old Style', serif" font-size="40" font-weight="600" letter-spacing="1" fill="#2B2420">
+    Essenza
+  </text>
+  <text x="4" y="70" font-family="Cormorant Garamond, serif" font-style="italic" font-size="20" letter-spacing="3" fill="#AD8636">
+    by Zobeyda
+  </text>
+  <line x1="4" y1="78" x2="150" y2="78" stroke="#AD8636" stroke-width="1" opacity="0.6" />
+</svg>
