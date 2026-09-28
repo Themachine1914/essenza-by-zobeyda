@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { NAV_LINKS } from "./navLinks";
+import { navLinks } from "./navLinks";
+import { useI18n } from "../../i18n/I18nProvider";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -7,11 +8,14 @@ interface MobileNavProps {
 }
 
 export function MobileNav({ isOpen, onClose }: MobileNavProps) {
+  const { t } = useI18n();
+  const links = navLinks(t);
+
   return (
     <div
       className={[
         "fixed inset-0 z-50 md:hidden",
-        isOpen ? "pointer-events-auto" : "pointer-events-none",
+        isOpen ? "pointer-events-auto" : "pointer-events-none hidden",
       ].join(" ")}
       aria-hidden={!isOpen}
     >
@@ -31,12 +35,12 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close menu"
+          aria-label={t.nav.closeMenu}
           className="mb-6 self-end text-2xl text-ink-soft"
         >
           &times;
         </button>
-        {NAV_LINKS.map((link) => (
+        {links.map((link) => (
           <Link
             key={link.to}
             to={link.to}

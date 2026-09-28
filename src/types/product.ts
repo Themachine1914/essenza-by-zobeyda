@@ -2,7 +2,8 @@ export type ProductCategory = "candle" | "soap";
 
 export type ProductLine = "essenza" | "passion-for-men" | "essenza-intima";
 
-export type CatalogSource = "pdf";
+/** "photos" = pieces shot in the Essenza studio photos; "pdf" = the original catalog book. */
+export type CatalogSource = "pdf" | "photos";
 
 /**
  * Firestore document shape for `products/{id}`.
@@ -21,8 +22,8 @@ export interface Product {
   line: ProductLine;
   /** Product type shown on the storefront, e.g. "Candle" or "Soap". */
   catalogLabel: string;
-  /** 1-indexed page in Essenza_by_Zobeyda_Libro_Para_Compartir.pdf */
-  catalogPage: number;
+  /** 1-indexed page in Essenza_by_Zobeyda_Libro_Para_Compartir.pdf, or null for studio photos. */
+  catalogPage: number | null;
   /** Fragrance blend as printed, or inferred only from the product name. */
   scentNotes: string | null;
   scentNotesSource: "printed" | "from-name" | null;
@@ -54,7 +55,7 @@ export interface FirestoreProductDoc {
   category: ProductCategory;
   line: ProductLine;
   catalogLabel: string;
-  catalogPage: number;
+  catalogPage: number | null;
   scentNotes: string | null;
   description: string | null;
   descriptionEs: string | null;

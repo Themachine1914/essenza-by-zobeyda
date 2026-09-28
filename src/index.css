@@ -2,23 +2,28 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand palette — derived from the Essenza by Zobeyda book cover, not tampasc.com */
-  --color-ivory: #f7f2e8;
-  --color-ivory-dim: #efe7d6;
-  --color-ink: #2b2420;
-  --color-ink-soft: #57493f;
-  --color-gold: #ad8636;
-  --color-gold-light: #d3ac5f;
+  /* Brand palette — sampled from Zobeyda's studio photos: blush roses, cream marble, soft gold */
+  --color-ivory: #fffaf6;
+  --color-ivory-dim: #fbefe9;
+  --color-blush: #f7e1e1;
+  --color-blush-deep: #efc9cc;
+  --color-rose: #b04a68;
+  --color-rose-dark: #8f3651;
+  --color-ink: #3a2a2c;
+  --color-ink-soft: #6b575a;
+  --color-gold: #a87d33;
+  --color-gold-light: #dcbc7c;
   --color-mauve: #b97d8a;
   --color-mauve-light: #e3c3ca;
   --color-wine: #6e2036;
-  --color-noir: #17140f;
+  --color-noir: #2a1d1f;
 
   --font-display: "Fraunces", "Iowan Old Style", serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-script: "Cormorant Garamond", serif;
 
-  --shadow-plate: 0 20px 60px -25px rgb(43 36 32 / 0.35);
+  --shadow-plate: 0 20px 60px -25px rgb(58 42 44 / 0.3);
+  --shadow-soft: 0 1px 2px rgb(58 42 44 / 0.05), 0 12px 32px -14px rgb(143 54 81 / 0.28);
 }
 
 html {
@@ -51,7 +56,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-wine);
+  outline: 2px solid var(--color-rose);
   outline-offset: 3px;
 }
 
@@ -82,9 +87,12 @@ body {
 
 .paper-ground {
   background-color: var(--color-ivory);
+}
+
+.blush-glow {
   background-image:
-    radial-gradient(ellipse at 12% 0%, rgb(227 195 202 / 0.28), transparent 42%),
-    radial-gradient(ellipse at 88% 8%, rgb(211 172 95 / 0.12), transparent 36%);
+    radial-gradient(ellipse at 8% 10%, rgb(239 201 204 / 0.55), transparent 45%),
+    radial-gradient(ellipse at 92% 90%, rgb(220 188 124 / 0.22), transparent 40%);
 }
 
 .catalog-plate {

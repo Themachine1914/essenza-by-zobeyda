@@ -8,6 +8,8 @@ import { pricesReady } from "../lib/catalog";
 import { PriceTag } from "../components/ui/PriceTag";
 import { Button } from "../components/ui/Button";
 import type { Customer, PaymentMethodId } from "../types/order";
+import { useI18n } from "../i18n/I18nProvider";
+import { productName } from "../i18n/productCopy";
 
 const emptyCustomer: Customer = {
   name: "",
@@ -17,6 +19,7 @@ const emptyCustomer: Customer = {
 };
 
 export function CheckoutPage() {
+  const { locale, t } = useI18n();
   const navigate = useNavigate();
   const lines = useCartStore((state) => state.lines);
   const clear = useCartStore((state) => state.clear);
@@ -59,7 +62,7 @@ export function CheckoutPage() {
     event.preventDefault();
     setError(null);
     if (!validCustomer()) {
-      setError("Please complete your shipping details.");
+      setError(t.checkout.completeDetails);
       return;
     }
     setBusy(true);
@@ -92,7 +95,7 @@ export function CheckoutPage() {
       clear();
       navigate(`/order/${id}`, { replace: true });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not save this order.");
+      setError(err instanceof Error ? err.message : t.checkout.saveError);
     } finally {
       setBusy(false);
     }
@@ -101,9 +104,9 @@ export function CheckoutPage() {
   if (lines.length === 0) {
     return (
       <div className="mx-auto max-w-xl px-6 py-24 text-center">
-        <h1 className="font-display text-3xl">Your basket is empty</h1>
+        <h1 className="font-display text-3xl">{t.checkout.empty}</h1>
         <Button to="/shop" className="mt-6">
-          Shop the catalog
+          {t.checkout.shop}
         </Button>
       </div>
     );
@@ -112,16 +115,13 @@ export function CheckoutPage() {
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:px-10">
       <form className="space-y-4" onSubmit={placeZelle}>
-        <h1 className="font-display text-4xl">Checkout</h1>
-        <p className="text-sm text-ink-soft">
-          Ships within the United States. Pay with PayPal when prices are live, or send Zelle and
-          upload your receipt.
-        </p>
+        <h1 className="font-display text-4xl">{t.checkout.title}</h1>
+        <p className="text-sm text-ink-soft">{t.checkout.intro}</p>
         {(
           [
-            ["name", "Full name"],
-            ["email", "Email"],
-            ["phone", "Phone"],
+            ["name", t.checkout.fullName],
+            ["email", t.checkout.email],
+            ["phone", t.checkout.phone],
           ] as const
         ).map(([key, label]) => (
           <label key={key} className="block text-sm">
@@ -136,7 +136,7 @@ export function CheckoutPage() {
           </label>
         ))}
         <label className="block text-sm">
-          Address
+          {t.checkout.address}
           <input
             required
             value={customer.address.line1}
@@ -147,7 +147,7 @@ export function CheckoutPage() {
           />
         </label>
         <label className="block text-sm">
-          Apt / suite
+          {t.checkout.apt}
           <input
             value={customer.address.line2}
             onChange={(event) =>
@@ -158,7 +158,7 @@ export function CheckoutPage() {
         </label>
         <div className="grid gap-3 sm:grid-cols-3">
           <label className="text-sm">
-            City
+            {t.checkout.city}
             <input
               required
               value={customer.address.city}
@@ -169,7 +169,7 @@ export function CheckoutPage() {
             />
           </label>
           <label className="text-sm">
-            State
+            {t.checkout.state}
             <input
               required
               value={customer.address.state}
@@ -180,7 +180,7 @@ export function CheckoutPage() {
             />
           </label>
           <label className="text-sm">
-            ZIP
+            {t.checkout.zip}
             <input
               required
               value={customer.address.zip}
@@ -193,7 +193,7 @@ export function CheckoutPage() {
         </div>
 
         <fieldset className="mt-6 space-y-3">
-          <legend className="font-display text-xl">Payment</legend>
+          <legend className="font-display text-xl">{t.checkout.payment}</legend>
           <label className="flex items-center gap-2 text-sm">
             <input
               type="radio"
@@ -201,7 +201,7 @@ export function CheckoutPage() {
               checked={method === "zelle"}
               onChange={() => setMethod("zelle")}
             />
-            Zelle — send payment, then upload your receipt (pending verification)
+            {t.checkout.zelle}
           </label>
           <label className="flex items-center gap-2 text-sm">
             <input
@@ -211,10 +211,10 @@ export function CheckoutPage() {
               onChange={() => setMethod("paypal")}
               disabled={!paypalReady}
             />
-            PayPal
+            {t.checkout.paypal}
             {!paypalReady && (
               <span className="text-ink-soft">
-                {pendingPrices ? "(unlocks when prices are confirmed)" : "(add VITE_PAYPAL_CLIENT_ID)"}
+                {pendingPrices ? t.checkout.paypalPrices : t.checkout.paypalMissing}
               </span>
             )}
           </label>
@@ -223,18 +223,13 @@ export function CheckoutPage() {
         {method === "zelle" && (
           <div className="catalog-plate rounded-sm p-4 text-sm">
             <p>
-              Send Zelle to{" "}
-              <strong>{env.zelleHandle ?? "the Essenza Zelle handle (set VITE_ZELLE_HANDLE)"}</strong>
+              {t.checkout.zelleSend}{" "}
+              <strong>{env.zelleHandle ?? t.checkout.zelleFallback}</strong>
               {env.zelleName ? ` · ${env.zelleName}` : null}.
             </p>
-            {pendingPrices && (
-              <p className="mt-2 text-ink-soft">
-                Amount is Price TBD. Place the reservation now; we will confirm the total before
-                asking you to send funds. If you already received an amount, upload the receipt.
-              </p>
-            )}
+            {pendingPrices && <p className="mt-2 text-ink-soft">{t.checkout.zellePending}</p>}
             <label className="mt-3 block">
-              Receipt (optional until the total is confirmed)
+              {t.checkout.receipt}
               <input
                 type="file"
                 accept="image/*,.pdf"
@@ -243,7 +238,7 @@ export function CheckoutPage() {
               />
             </label>
             <Button type="submit" className="mt-4" disabled={busy}>
-              {busy ? "Saving…" : "Place Zelle order"}
+              {busy ? t.checkout.saving : t.checkout.placeZelle}
             </Button>
           </div>
         )}
@@ -282,7 +277,7 @@ export function CheckoutPage() {
                 clear();
                 navigate(`/order/${id}`, { replace: true });
               }}
-              onError={() => setError("PayPal could not complete this payment.")}
+              onError={() => setError(t.checkout.paypalError)}
             />
           </PayPalScriptProvider>
         )}
@@ -291,27 +286,27 @@ export function CheckoutPage() {
       </form>
 
       <aside className="catalog-plate h-fit rounded-sm p-6">
-        <h2 className="font-display text-2xl">Order summary</h2>
+        <h2 className="font-display text-2xl">{t.checkout.summary}</h2>
         <ul className="mt-4 space-y-3 text-sm">
           {lines.map((line) => (
             <li key={line.product.id} className="flex justify-between gap-3">
               <span>
-                {line.product.name} × {line.qty}
+                {productName(line.product, locale)} × {line.qty}
               </span>
               <PriceTag price={line.product.price} />
             </li>
           ))}
         </ul>
         <div className="mt-6 flex justify-between border-t border-ink/10 pt-4">
-          <span>Total</span>
+          <span>{t.checkout.total}</span>
           {pendingPrices ? (
-            <span className="font-display text-wine">Price TBD</span>
+            <span className="font-display text-wine">{t.price.tbd}</span>
           ) : (
             <PriceTag price={subtotal} />
           )}
         </div>
-        <Link to="/cart" className="mt-4 inline-block text-sm text-ink-soft hover:text-wine">
-          Edit basket
+        <Link to="/cart" className="mt-4 inline-block text-sm text-ink-soft hover:text-rose">
+          {t.checkout.edit}
         </Link>
       </aside>
     </div>

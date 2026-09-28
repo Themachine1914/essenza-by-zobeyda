@@ -26,10 +26,10 @@ const sizeClasses: Record<Size, string> = {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-gold text-ivory hover:bg-gold-light hover:text-ink shadow-[0_10px_30px_-12px_rgb(173,134,54,0.55)]",
+    "bg-rose text-white hover:bg-rose-dark shadow-[0_10px_28px_-12px_rgb(176,74,104,0.6)]",
   secondary:
-    "bg-transparent text-ink border border-ink/25 hover:border-gold hover:text-gold",
-  ghost: "bg-transparent text-ink-soft hover:text-wine",
+    "bg-white/70 text-ink border border-rose/25 hover:border-rose hover:text-rose",
+  ghost: "bg-transparent text-ink-soft hover:text-rose",
 };
 
 function Flame() {
@@ -67,7 +67,7 @@ export function Button({
     variant === "primary" ? (
       <>
         <span>{children}</span>
-        <span className="text-ivory/90">
+        <span className="text-white/90">
           <Flame />
         </span>
       </>

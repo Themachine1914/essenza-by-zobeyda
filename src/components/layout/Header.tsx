@@ -1,13 +1,17 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCartStore } from "../../store/cartStore";
+import { useI18n } from "../../i18n/I18nProvider";
 import { AnnouncementBar } from "./AnnouncementBar";
+import { LanguageSwitch } from "./LanguageSwitch";
 import { MobileNav } from "./MobileNav";
-import { NAV_LINKS } from "./navLinks";
+import { navLinks } from "./navLinks";
 import logoUrl from "../../assets/logo/essenza-wordmark.svg";
 
 export function Header() {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const { t } = useI18n();
+  const links = navLinks(t);
   const itemCount = useCartStore((state) => state.lines.reduce((sum, line) => sum + line.qty, 0));
   const openCart = useCartStore((state) => state.open);
 
@@ -20,23 +24,24 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => (
+          {links.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className="text-sm font-medium tracking-wide text-ink-soft transition-colors hover:text-wine"
+              className="text-sm font-medium tracking-wide text-ink-soft transition-colors hover:text-rose"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+          <LanguageSwitch />
           <button
             type="button"
             onClick={openCart}
-            aria-label="Open cart"
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 text-ink transition-colors hover:border-gold hover:text-gold"
+            aria-label={t.nav.openCart}
+            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 text-ink transition-colors hover:border-rose hover:text-rose"
           >
             <svg
               aria-hidden="true"
@@ -55,7 +60,7 @@ export function Header() {
               <circle cx="17" cy="20" r="1.4" fill="currentColor" stroke="none" />
             </svg>
             {itemCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-wine text-[10px] font-semibold text-ivory">
+              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-rose text-[10px] font-semibold text-white">
                 {itemCount}
               </span>
             )}
@@ -64,7 +69,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setIsMobileNavOpen(true)}
-            aria-label="Open menu"
+            aria-label={t.nav.openMenu}
             className="flex h-10 w-10 items-center justify-center text-ink md:hidden"
           >
             <svg

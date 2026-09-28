@@ -4,8 +4,11 @@ import { CatalogFilters } from "../components/catalog/CatalogFilters";
 import { ProductGrid } from "../components/catalog/ProductGrid";
 import { filterCatalog } from "../lib/catalog";
 import type { ProductCategory } from "../types/product";
+import { interpolate } from "../i18n/messages";
+import { useI18n } from "../i18n/I18nProvider";
 
 export function ShopPage() {
+  const { t } = useI18n();
   const [params, setParams] = useSearchParams();
   const category = (params.get("category") as ProductCategory | null) ?? "all";
   const query = params.get("q") ?? "";
@@ -29,11 +32,11 @@ export function ShopPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12 lg:px-10">
-      <div className="mb-14 text-center">
-        <h1 className="font-body text-sm font-medium uppercase tracking-[0.22em] text-ink">Shop</h1>
-        <p className="mt-3 text-sm text-ink-soft">
-          {products.length} handmade pieces. Prices on request.
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-10">
+      <div className="mb-10 text-center">
+        <h1 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{t.shop.title}</h1>
+        <p className="mt-3 text-ink-soft">
+          {interpolate(t.shop.count, { n: products.length })}
         </p>
       </div>
       <CatalogFilters

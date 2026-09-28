@@ -10,7 +10,7 @@ export const brand = {
   shortName: "Essenza",
   founder: {
     name: "Zobeyda Díaz",
-    role: "Founder, artisan, entrepreneur, and mom",
+    portrait: "/images/brand/zobeyda.jpg",
   },
   /** Cover + colophon. */
   taglineEs: "Convierte una simple esencia en una experiencia inolvidable.",
@@ -25,13 +25,6 @@ export const brand = {
   ],
   metaDescription:
     "Essenza by Zobeyda — artisan candles and handmade soaps by Zobeyda Díaz.",
-  /** Biography page (PDF page 4), translated. */
-  story: [
-    "I am Zobeyda Díaz, creator of Essenza by Zobeyda, entrepreneur, artisan, and mom. I am passionate about the artisan world, creativity, and the power of details. In every project I find a way to turn simple ideas into experiences full of beauty, care, and meaning.",
-    "Essenza by Zobeyda was born from the desire to make candles and soaps by hand with patience, dedication, and a love of excellence. Each creation is a chance to learn, experiment, and offer a product that makes an ordinary moment feel special.",
-    "This book gathers knowledge, practice, and care. I prepared it to share what I have learned and to inspire others to develop their creativity, work with order, and trust that a beautiful project can begin with a simple essence.",
-  ],
-  storySignOff: "With love, Zobeyda Díaz",
   edition: "Working edition 2026",
   /**
    * Palette sampled from the catalog (cover, gold titles, dusty-rose headers,
@@ -74,26 +67,4 @@ export const brand = {
     email: null as string | null,
     instagram: null as string | null,
   },
-  howToOrder: [
-    {
-      step: 1,
-      title: "Browse the Collection",
-      description: "Explore handmade candles and soaps from the Essenza studio.",
-    },
-    {
-      step: 2,
-      title: "Add to Cart",
-      description: "Choose your pieces and quantities, then go to checkout.",
-    },
-    {
-      step: 3,
-      title: "Choose Your Payment",
-      description: "Pay with PayPal, or send payment via Zelle and upload your receipt.",
-    },
-    {
-      step: 4,
-      title: "We Pack Your Order",
-      description: "Each order is packed by hand from the studio.",
-    },
-  ],
 };
